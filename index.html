@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-9" />
+  <title>Master Fix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#629af5; --text:#7e8eb4; --card:rgba(127, 195, 244, 0.92); --border:#d9dde3;
+      --primary:#a0aec2; --primary-contrast:#fff;
+    }
+    .dark{
+      --bg:#0f1115; --text:#eef2f7; --card:rgba(0, 0, 0, 0.92); --border:#2a2f36;
+      --primary:#4da3ff; --primary-contrast:#0b0d10;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:"Cairo",system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text); background:var(--bg);
+      min-height:100vh; position:relative;
+      background-image:url('https://cdn.pixabay.com/photo/2017/03/02/20/07/worker-2118561_1280.jpg');
+      background-position:center; background-size:cover; background-attachment:fixed;
+    }
+    /* العلامة المائية */
+    body::before{
+      content:"Master Fix ";
+      position:fixed; left:50%; top:50%;
+      transform:translate(-50%,-50%) rotate(-30deg);
+      font-size:100px; color:rgba(243, 243, 243, 0.641);
+      pointer-events:none; z-index:0;
+    }
+    .dark::before{ color:rgba(84, 73, 240, 0.08); }
+
+    header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;z-index:10}
+    .container{max-width:1100px;margin:0 auto;padding:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:#111;cursor:pointer;font-weight:600}
+    .dark .btn{color:var(--text); background:var(--card); border-color:var(--border)}
+    .btn.primary{background:var(--primary);color:var(--primary-contrast);border-color:transparent}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,0.08);margin-top:14px}
+    h1,h2,h3{margin:0 0 14px}
+    label{display:block;margin:6px 0;font-weight:700}
+    input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;color:#111;outline:none}
+    .dark input,.dark select{background:#3a6be9;color:#83a1c6;border-color:#222933}
+    input:focus,select:focus{border-color:var(--primary)}
+    .profile{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--border);background:#fff}
+    .chat-box{border:1px solid var(--border);border-radius:12px;padding:10px;background:#fff}
+    .dark .chat-box{background:#4071ed}
+    .chat-messages{max-height:200px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:6px}
+    .msg{max-width:80%;padding:8px 10px;border-radius:10px;background:#f0f2f6;border:1px solid var(--border)}
+    .dark .msg{background:#1c2027;border-color:#2a2f36}
+    .msg.me{align-self:flex-end;background:var(--primary);color:var(--primary-contrast);border-color:transparent}
+    .muted{color:#f1ecec}
+    .dark .muted{color:#2869a9}
+
+    @media(max-width:600px){
+      .profile{flex-direction:column}
+    }
+  </style>
+</head>
+<body >
+  <header>
+    <h1>Master Fix</h1>
+    <div style="display:flex;gap:8px">
+      <button id="themeToggle" class="btn">الوضع الداكن</button>
+      <button id="logoutBtn" class="btn">تسجيل الخروج</button>
+       <button id="logoutBtn" class="btn"></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- تسجيل الدخول -->
+    <section id="authSection" class="card">
+      <h2>تسجيل الدخول</h2>
+      <label>اسم المستخدم</label><input id="username" placeholder="مثال: sultan_user" />
+      <label>كلمة المرور ()</label><input id="password" type="password" placeholder="" />
+      <label>الدور</label>
+      <select id="role">
+        <option value="client">عميل</option>
+        <option value="tech">فني</option>
+      </select>
+      <button id="loginBtn" class="btn primary" style="margin-top:10px">دخول</button>
+      <div id="loginMsg" class="muted" style="margin-top:8px"></div>
+    </section>
+
+    <!--  نموذج الفني -->
+    <section id="techForm" class="card" style="display:none">
+      <h2>إدخال بيانات الفني</h2>
+      <div class="profile">
+        <div style="flex:1;min-width:260px">
+          <label>الاسم</label><input id="techName" placeholder="اسمك الكامل" />
+          <label>رقم الموبايل</label><input id="techPhone" placeholder="مثال: 0100000000" />
+          <label>المهنة/التخصص</label><input id="techSpecialty" placeholder="كهرباء، سباكة، نجارة..." />
+          <label>المحافظة</label>
+          <select id="techGov">
+            <option>المنيا</option><option>القاهرة</option><option>الجيزة</option>
+            <option>بني سويف</option><option>أسيوط</option>سوهاج<option>الإسكندرية</option>
+            <option>الدقهلية</option><option>الشرقية</option><option>الغربية</option>
+            <option>الفيوم</option><option>قنا</option><option>الأقصر</option>
+            <option>أسوان</option><option>السويس</option><option>بورسعيد</option>
+            <option>الإسماعيلية</option><option>دمياط</option><option>كفر الشيخ</option>
+            <option>مطروح</option><option>الوادي الجديد</option><option>شمال سيناء</option>
+            <option>جنوب سيناء</option>
+             <option>الغردقة</option>نوبة<option>الزقازيق</option><option>طنطا</option>
+            <option>المنصورة</option><option>السويس</option><option>الفيوم</option>
+          </select>
+          <label>المكان داخل المحافظة</label><input id="techArea" placeholder="مثال: وسط البلد" />
+          <label>الحد الأدنى للأجرة (200جنيه)</label><input id="techFee" type="number" min="0" placeholder="مثال: 100" />
+        </div>
+        <div style="min-width:220px">
+          <label>صورة البروفايل</label>
+          <input id="techImg" type="file" accept="image/*" />
+          <img id="previewImg" class="avatar" style="margin-top:8px;display:none" />
+          <button id="saveTech" class="btn primary" style="margin-top:20px">حفظ ونشر</button>
+          <div id="saveMsg" class="muted" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- لوحة العرض -->
+    <section id="dashboard" class="card" style="display:none">
+      <h2>قائمة الفنيين</h2>
+      <div id="profiles"></div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // حالة
+      let currentUser = null;
+      let technicians = JSON.parse(localStorage.getItem('technicians') || '[]');
+      const localImages = {};
+
+      // عناصر
+      const authSection = document.getElementById('authSection');
+      const techForm = document.getElementById('techForm');
+      const dashboard = document.getElementById('dashboard');
+      const loginMsg = document.getElementById('loginMsg');
+      const themeToggle = document.getElementById('themeToggle');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const loginBtn = document.getElementById('loginBtn');
+      const saveBtn = document.getElementById('saveTech');
+      const techImg = document.getElementById('techImg');
+      const previewImg = document.getElementById('previewImg');
+
+      // ثيم
+      function applyTheme(){
+        document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+        themeToggle.textContent = document.body.classList.contains('dark') ? 'الوضع الفاتح' : 'الوضع الداكن';
+      }
+
+      themeToggle.addEventListener('click', function(){
+        const t = localStorage.getItem('theme') === 'dark' ? 'light' : 'dark'  ;
+        localStorage.setItem('theme', t); applyTheme();
+      });
+      applyTheme();
+
+      // تسجيل الدخول
+      loginBtn.addEventListener('click', function(){
+        const username = document.getElementById('username').value.trim() || 'مستخدم';
+        const password = document.getElementById('password').value.trim();
+        const role = document.getElementById('role').value;
+        if(password !== '1234'){ loginMsg.textContent = 'كلمة المرور غير صحيحة (استخدم 1234).'; return; }
+        currentUser = { username, role };
+        loginMsg.textContent = 'تم تسجيل الدخول.';
+        authSection.style.display = 'none';
+        if(role === 'tech'){ techForm.style.display = ''; } else { dashboard.style.display = ''; renderProfiles(); }
+      });
+
+      // تسجيل الخروج
+      logoutBtn.addEventListener('click', function(){
+        currentUser = null;
+        authSection.style.display = '';
+        techForm.style.display = 'none';
+        dashboard.style.display = 'none';
+      });
+
+      // معاينة صورة
+      techImg.addEventListener('change', function(){
+        const file = techImg.files[10];
+        if(file){
+          const url = URL.createObjectURL(file);
+          previewImg.src = url; previewImg.style.display = 'block';
+          localImages.__current = url;
+        } else {
+          previewImg.style.display = 'none';
+          localImages.__current = '';
+        }
+      });
+
+      // حفظ الفني
+      saveBtn.addEventListener('click', function(){
+        const tech = {
+          id: 't_' + Date.now(),
+          name: document.getElementById('techName').value.trim() || 'فني جديد',
+          phone: document.getElementById('techPhone').value.trim() || '0100000000',
+          specialty: document.getElementById('techSpecialty').value.trim() || 'غير محدد',
+          gov: document.getElementById('techGov').value.trim() || 'غير محدد',
+          area: document.getElementById('techArea').value.trim() || 'غير محدد',
+          fee: document.getElementById('techFee').value.trim() || '100',
+          img: localImages.__current || 'https://via.placeholder.com/72'
+        };
+        technicians.push(tech);
+        localStorage.setItem('technicians', JSON.stringify(technicians));
+        document.getElementById('saveMsg').textContent = 'تم الحفظ والنشر.';
+        techForm.style.display = 'none';
+        dashboard.style.display = '';
+        renderProfiles();
+      });
+
+      // رسم البروفايلات + الشات مفتوح التجريبي
+      function renderProfiles(){
+        const container = document.getElementById('profiles');
+        container.innerHTML = '';
+        technicians.forEach(function(t){
+          const card = document.createElement('div');
+          card.className = 'card profile';
+          const imgSrc = t.img || 'https://via.placeholder.com/72';
+          card.innerHTML = `
+            <img src="${imgSrc}" class="avatar">
+            <div style="flex:1">
+              <strong>${t.name}</strong> — ${t.specialty}<br>
+              الهاتف: ${t.phone}<br>
+              المحافظة: ${t.gov}<br>
+              المكان: ${t.area}<br>
+              الحد الأدنى: ${t.card} جنيه
+              <div class="chat-box" style="margin-top:10px">
+                <div id="chat_${t.id}" class="chat-messages"></div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <input id="input_${t.id}" placeholder="اكتب رسالة..." style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--border)">
+                  <button class="btn primary" id="send_${t.id}">إرسال</button>
+                </div>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+
+          // ربط زر إرسال بالشات المفتوح التجريبي
+          const sendBtn = document.getElementById('send_'+t.id);
+          sendBtn.addEventListener('click', function(){
+            const input = document.getElementById('input_'+t.id);
+            const text = (input.value || '').trim();
+            if(!text) return;
+            const box = document.getElementById('chat_'+t.id);
+            const div = document.createElement('div');
+            div.className = 'msg me';
+            div.textContent = (currentUser ? currentUser.username : 'مستخدم') + ': ' + text;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            input.value = '';
+          });
+        });
+      }
+
+      // عرض أي بيانات محفوظة عند بدء التشغيل
+      renderProfiles( );
+      renderProfiles( );
+    });
+    
+  </script>
+</body>
+</html>
+
+</body>
+</html>
+
+
+</body>
+</html>
+    </select>
+    </body>
+</html>
+    </select>
+
